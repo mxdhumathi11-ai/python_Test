@@ -1,0 +1,129 @@
+1.Check Whether the String is a Palindrome or not 
+code:
+
+UserString = input("Enter a string: ")
+reversed_str = ""
+for ch in UserString:
+    reversed_str = ch + reversed_str
+
+if UserString == reversed_str:
+    print("It is a palindrome")
+else:
+    print("It is not a palindrome")
+
+2.Reverse a String 
+code:
+UserString = input("Enter a string: ")
+reversed_str = ""
+for ch in UserString:
+    reversed_str = ch + reversed_str
+print(reversed_str)
+
+3.Last Unique Elements
+code:
+numbers = [4, 5, 1, 2, 5, 4, 3, 2]
+last_unique = None
+
+for num  in numbers:
+    count = 0
+    for other in numbers:
+        if num == other:
+            count = count + 1
+    if count == 1:
+        last_unique = num
+
+if last_unique == None:
+    print("No unique element found")
+else:
+    print("Last unique element:", last_unique)
+
+
+4Anagram
+code:
+first_str = input("Enter first string: ")
+second_str= input("Enter second string: ")
+is_anagram = True
+
+for ch in first_str:
+    count1 = 0
+    for x in first_str:
+        if x == ch:
+            count1 = count1 + 1
+    count2 = 0
+    for x in second_str:
+        if x == ch:
+            count2 = count2 + 1
+    if count1 != count2:
+        is_anagram = False
+
+for ch in second_str:
+    count1 = 0
+    for x in first_str:
+        if x == ch:
+            count1 = count1 + 1
+    count2 = 0
+    for x in second_str:
+        if x == ch:
+            count2 = count2 + 1
+    if count1 != count2:
+        is_anagram = False
+
+if is_anagram:
+    print("The strings are anagrams")
+else:
+    print("The strings are not anagrams")
+
+
+5.Remove Duplicate Elements
+code: 
+nums = [1, 2, 3,4,5,6,1,2,3,4,5,6]
+res = []
+for num in nums:
+    found = False
+    for r in res:
+        if r == num:
+            found = True
+    if found == False:
+        res = res+ [num]
+
+print("Original list:", nums)
+print("Without duplicates:", res)
+
+
+6.count the frequency of charcter in a string 
+code:
+userString = input("Enter a string: ")
+frequency = {}
+
+for ch in userString:
+    if ch in frequency:
+        frequency[ch] = frequency[ch] + 1
+    else:
+        frequency[ch] = 1
+
+for ch in frequency:
+    print(ch, ":", frequency[ch])
+
+7.common elemnts in 2 lists 
+
+list1 = [9,8,7,6,5,1,2]
+list2 = [1,2,3,4,5,6,0]
+common = []
+
+for a in list1:
+    for b in list2:
+        if a == b:
+            has_num = False
+            for c in common:
+                if c == a:
+                    has_num = True
+            if has_num == False:
+                common = common + [a]
+
+print("Common elements:", common)
+
+8.Multiplication table
+code:
+number = int(input("Enter a number: "))
+for i in range(1, 11):
+    print(number, "x", i, "=", number * i)
